@@ -38,7 +38,8 @@ export function useDealData(id: string): UseDealDataResult {
       )
       setData(payload)
     } catch (loadError) {
-      if ((loadError as { status?: number }).status === 404) {
+      const status = (loadError as { status?: number }).status
+      if (status === 404 || status === 403) {
         setIsNotFound(true)
       } else {
         const message =

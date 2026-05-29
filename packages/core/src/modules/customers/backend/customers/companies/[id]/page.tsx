@@ -303,7 +303,8 @@ export default function CustomerCompanyDetailPage({ params }: { params?: { id?: 
         setData(payload as CompanyOverview)
       } catch (err) {
         if (cancelled) return
-        if ((err as { status?: number }).status === 404) {
+        const status = (err as { status?: number }).status
+        if (status === 404 || status === 403) {
           setIsNotFound(true)
         } else {
           const message = err instanceof Error ? err.message : t('customers.companies.detail.error.load', 'Failed to load company.')
